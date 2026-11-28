@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brew & Vote | Coffee Lovers Club</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="/" class="logo">
+            ☕ BREW <span>& VOTE</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#coffees">Explore</a>
+            <a href="#leaderboard">Leaderboard</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                WELCOME TO THE COFFEE LOVERS CLUB
+            </p>
+
+            <h1>
+                Every Cup<br>
+                Has a <span>Story.</span>
+            </h1>
+
+            <p>
+                Discover your favourite brew, cast your vote,
+                and find out which coffee rules the world!
+            </p>
+
+            <a href="#coffees" class="explore-btn">
+                EXPLORE COFFEES ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- COFFEE MENU -->
+    <section class="coffee-section" id="coffees">
+
+        <div class="section-heading">
+
+            <p class="tagline">
+                FIND YOUR PERFECT CUP
+            </p>
+
+            <h2>
+                Discover Our <span>Coffee Menu</span>
+            </h2>
+
+            <p>
+                15 delicious choices. One favourite.
+                Your vote matters!
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH BAR -->
+        <div class="search-container">
+            <input
+                type="text"
+                id="coffeeSearch"
+                placeholder="🔍 Search your favourite coffee..."
+                oninput="searchCoffee()">
+        </div>
+
+
+        <!-- COFFEE CARDS -->
+        <div class="coffee-grid" id="coffeeGrid">
+
+            {% for coffee in coffees %}
+
+            <div class="coffee-card">
+
+                <div class="coffee-emoji">☕</div>
+
+                <h3>{{ coffee.name }}</h3>
+
+                <p class="vote-count">
+                    ❤️
+                    <span id="votes-{{ coffee.id }}">
+                        {{ coffee.votes }}
+                    </span>
+                    Votes
+                </p>
+
+                <button
+                    class="vote-btn"
+                    onclick="voteCoffee({{ coffee.id }}, this)">
+
+                    Vote Now ↑
+
+                </button>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <p id="noResults" style="display:none; text-align:center; margin-top:25px;">
+            No coffee found. Try another name! ☕
+        </p>
+
+    </section>
+
+
+    <!-- LEADERBOARD -->
+    <section class="leaderboard" id="leaderboard">
+
+        <p class="tagline">
+            COFFEE LOVERS' CHOICE
+        </p>
+
+        <h2>
+            Top <span>3 Champions 🏆</span>
+        </h2>
+
+        <p>
+            These coffees are winning everyone's hearts!
+        </p>
+
+        <div class="coffee-grid">
+
+            {% for coffee in coffees[:3] %}
+
+            <div class="coffee-card">
+
+                <div class="coffee-emoji">🏆</div>
+
+                <h3>
+                    {{ loop.index }}. {{ coffee.name }}
+                </h3>
+
+                <p class="vote-count">
+                    ❤️ {{ coffee.votes }} Votes
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>☕ BREW & VOTE</h2>
+
+        <p>
+            Made with ❤️ for Coffee Lovers
+        </p>
+
+        <p>
+            Explore. Vote. Celebrate Coffee!
+        </p>
+
+        <p>
+            © 2026 Brew & Vote. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
